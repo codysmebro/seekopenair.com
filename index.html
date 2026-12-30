@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seekopenair</title>
 <meta name="description" content="Probably outside. Truck camper builds, photography and adventures in the Pacific Northwest.">
+<meta name="robots" content="noimageindex">
+<meta name="copyright" content="Seekopenair. All rights reserved.">
+<meta name="theme-color" content="#9fb3cf">
 <meta property="og:title" content="Seekopenair">
 <meta property="og:description" content="Probably outside.">
 <meta property="og:url" content="https://seekopenair.com/">
@@ -19,54 +22,269 @@
 /* Colors come from the photo: --snow is its bottom edge, --marker is the camper's lights. */
 :root{--snow:#9fb3cf;--night:#121726;--marker:#ff6a3d;--line:rgb(18 23 38/.3)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--snow);color:var(--night);font:450 1.0625rem/1.45 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--snow);color:var(--night);font:450 1.0625rem/1.45 Archivo,system-ui,sans-serif}
 a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :focus-visible{outline:3px solid var(--night);outline-offset:3px}
+h1,h2{font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.045em}
 
-.photo{height:min(118vw,62svh);overflow:hidden}
-.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+/* The camper photo and its tappable spots */
+.photo{position:relative;height:min(122vw,64svh)}
+.view{position:absolute;inset:0;overflow:hidden;container-type:size;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.stage{--k:1;position:absolute;left:50%;width:max(100cqw,66.65cqh);aspect-ratio:1333/2000;margin-left:calc(max(100cqw,66.65cqh)/-2);top:calc((100cqh - max(150.04cqw,100cqh))*.78);transform-origin:0 0;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.stage img{width:100%;height:100%}
+.spot{position:absolute;width:48px;height:48px;margin:-24px;display:grid;place-items:center;transform:scale(calc(1/var(--k)));transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.spot::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--marker);border:3px solid #fff;box-shadow:0 1px 8px rgb(0 0 0/.55);box-sizing:content-box;transition:scale .2s}
+.spot::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;border:2px solid #fff;opacity:0;animation:ping 2.6s ease-out infinite}
+.spot:nth-of-type(2)::after{animation-delay:.35s}.spot:nth-of-type(3)::after{animation-delay:.7s}.spot:nth-of-type(4)::after{animation-delay:1.05s}
+.spot:hover::before,.spot[aria-pressed=true]::before{scale:1.3}
+.spot:focus-visible{outline-color:#fff;border-radius:50%;outline-offset:-4px}
+.zoomed .spot::after{animation:none}
+@keyframes ping{0%{transform:scale(.8);opacity:.9}60%,100%{transform:scale(2.2);opacity:0}}
 
-main{max-width:34rem;margin:0 auto;padding:.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom))}
-h1{font-size:clamp(2.4rem,11.6vw,3.75rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.045em}
+.hint,.card{position:absolute;left:1rem;bottom:14%;background:var(--night);color:#fff;border-radius:6px}
+.hint{padding:.45rem .75rem;font-size:.9375rem;pointer-events:none}
+.card{right:1rem;max-width:26rem;padding:.9rem 1rem 1rem}
+.card p{font-size:.9375rem;color:#c9d3e4}
+.card strong{display:block;font-size:1.125rem;line-height:1.25;margin:.1rem 2.5rem .75rem 0;text-wrap:balance}
+.play{background:var(--marker);color:var(--night);font-weight:700;border-radius:4px;padding:.6rem 1rem;min-height:44px}
+.back{position:absolute;top:.25rem;right:.25rem;width:44px;height:44px;font-size:1.5rem;line-height:1}
+.card :focus-visible{outline-color:#fff}
+
+main{max-width:36rem;margin:0 auto;padding:.5rem 1.25rem calc(2.5rem + env(safe-area-inset-bottom))}
+h1{font-size:clamp(2.4rem,11.6vw,3.75rem)}
 .bio{font-size:1.25rem;margin-top:.5rem}
-.shop{display:block;margin-top:1.5rem;padding:1.1rem 1.25rem 1.2rem;background:var(--marker);border-radius:6px;text-decoration:none}
-.name{display:block;font-size:1.25rem;font-weight:700;line-height:1.2}
-.shop .name{font-size:1.5rem;font-stretch:112%;letter-spacing:-.02em}
-.shop .note{display:block;margin-top:.25rem}
-ul{list-style:none;padding:0;margin:.5rem 0 1.25rem}
-li{border-bottom:1px solid var(--line)}
-li a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;text-decoration:none}
-.shop:hover .name,li a:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-.mail{display:inline-block;padding:.5rem 0;text-underline-offset:.2em}
+.shop{display:block;margin-top:1.25rem;padding:1.1rem 1.25rem 1.2rem;background:var(--marker);border-radius:6px;text-decoration:none}
+.shop strong{display:block;font-size:1.5rem;font-weight:700;font-stretch:112%;letter-spacing:-.02em;line-height:1.2}
+.shop span{display:block;margin-top:.25rem}
+.social{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.social a{display:grid;place-items:center;min-height:3.25rem;border:2px solid var(--night);border-radius:6px;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
+.social a:hover{background:var(--night);color:#fff}
+.shop:hover strong,.row:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+
+section{margin-top:3.5rem}
+h2{font-size:clamp(1.75rem,7.6vw,2.5rem);text-wrap:balance}
+h2+p{margin:.6rem 0 1rem}
+.list{list-style:none;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;padding:.75rem 0;text-decoration:none}
+.row img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--night)}
+.when{display:block;font-size:.9375rem}
+.t{display:block;font-weight:700;line-height:1.25}
+
+/* Photos run edge to edge */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:1rem -1.25rem 0}
+.grid button{overflow:hidden;aspect-ratio:4/5}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+.grid button:hover img{transform:scale(1.06)}
+.grid button:focus-visible{outline-offset:-3px;outline-color:#fff}
+.mail{display:inline-block;font-size:1.25rem;font-weight:700;padding:.5rem 0;text-underline-offset:.2em}
 .legal{font-size:.875rem;margin-top:.5rem}
 
-@media (min-width:52rem){
-  body{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:rgb(12 15 26/.96);color:#fff}
+dialog[open]{display:grid;place-items:center}
+.media{display:grid;place-items:center;width:100%;height:100%;padding:4rem 1rem}
+.media iframe{border:0;width:min(100%,calc((100dvh - 8rem)*16/9));aspect-ratio:16/9;background:#000}
+.media iframe.tall{width:min(100%,calc((100dvh - 8rem)*9/16));aspect-ratio:9/16}
+.media img{width:min(100%,26rem);max-height:calc(100dvh - 8rem);object-fit:contain}
+dialog button{position:absolute;min-width:48px;height:48px;font-size:1.75rem;line-height:1}
+dialog :focus-visible{outline-color:#fff}
+.close{top:.5rem;right:.5rem}.prev{left:.5rem;bottom:.5rem}.next{right:.5rem;bottom:.5rem}
+[hidden]{display:none!important}
+
+@media (min-width:56rem){
+  body{display:grid;grid-template-columns:1.1fr 1fr}
   .photo{position:sticky;top:0;height:100svh}
-  .photo img{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
-  main{align-self:center;width:100%;padding:3rem 3rem 3rem 1.5rem}
-  h1{font-size:clamp(2.75rem,5.1vw,4.1rem)}
+  .view{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .hint,.card{left:2rem;bottom:2rem}
+  .card{right:auto;width:26rem}
+  main{width:100%;margin:0;padding:max(3rem,14svh) 2.5rem 4rem 1.5rem}
+  h1{font-size:clamp(2.75rem,5vw,4.3rem)}
+  .grid{margin-inline:0}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="photo"><img src="camper.jpg" alt="My truck camper parked in the snow under frosted evergreens, back door open"></div>
+<div class="photo" id="photo">
+  <div class="view"><div class="stage" id="stage"><img src="camper.jpg" width="1333" height="2000" alt="My truck camper parked in the snow under frosted evergreens, back door open"></div></div>
+  <p class="hint" id="hint" hidden>Tap a dot to see how it was built</p>
+  <div class="card" id="card" hidden>
+    <p id="cardWhen"></p><strong id="cardTitle"></strong>
+    <button class="play" id="cardPlay" type="button">Play video</button>
+    <button class="back" id="cardBack" type="button" aria-label="Back to the full photo">&times;</button>
+  </div>
+</div>
+
 <main>
   <h1>seekopenair</h1>
   <p class="bio">Probably outside.</p>
+  <a class="shop" href="https://www.amazon.com/shop/seekopenair"><strong>Shop my Amazon storefront</strong><span>Curated lists and build gear</span></a>
+  <nav class="social" aria-label="Social">
+    <a href="https://www.youtube.com/@seekopenair">YouTube</a>
+    <a href="https://www.instagram.com/seekopenair">Instagram</a>
+    <a href="https://www.threads.com/@seekopenair">Threads</a>
+  </nav>
 
-  <!-- STOREFRONT -->
-  <a class="shop" href="https://www.amazon.com/shop/seekopenair"><span class="name">Shop my Amazon storefront</span><span class="note">Curated lists and build gear</span></a>
+  <section>
+    <h2>The $800 camper</h2>
+    <p>A 1993 Jayco pop-up, bought cheap and rebuilt over a year.</p>
+    <!-- BUILD VIDEOS: data-spot is "left%,top%" on the camper photo. Leave it off for the whole camper. -->
+    <ol class="list" id="build">
+      <li><a class="row" data-id="CWInXYbg6T0" href="https://www.youtube.com/watch?v=CWInXYbg6T0"><img alt="" loading="lazy"><span><span class="when">January</span><span class="t">I bought a 1993 Jayco for cheap</span></span></a></li>
+      <li><a class="row" data-id="5yvheMMquu0" data-spot="58,32.6" data-part="Roof" href="https://www.youtube.com/watch?v=5yvheMMquu0"><img alt="" loading="lazy"><span><span class="when">February</span><span class="t">Fixing a 30-year-old camper roof</span></span></a></li>
+      <li><a class="row" data-id="ZsWmuzjgYV8" data-spot="75,40" data-part="Seals" href="https://www.youtube.com/watch?v=ZsWmuzjgYV8"><img alt="" loading="lazy"><span><span class="when">April</span><span class="t">It's finally sealed</span></span></a></li>
+      <li><a class="row" data-id="XKQ15Rs2HjY" data-external data-spot="38,44.5" data-part="Paint" href="https://www.youtube.com/watch?v=XKQ15Rs2HjY"><img alt="" loading="lazy"><span><span class="when">October</span><span class="t">The best way to paint an old pop-up?</span></span></a></li>
+      <li><a class="row" data-id="FpL8Yi0a1x8" data-spot="51.5,52" data-part="Interior" href="https://www.youtube.com/watch?v=FpL8Yi0a1x8"><img alt="" loading="lazy"><span><span class="when">December</span><span class="t">Wiring and building the interior</span></span></a></li>
+      <li><a class="row" data-id="FeA2LuYDPZs" data-short href="https://www.youtube.com/shorts/FeA2LuYDPZs"><img alt="" loading="lazy"><span><span class="when">December</span><span class="t">The tour, all 8 feet of it</span></span></a></li>
+    </ol>
+  </section>
 
-  <!-- LINKS: copy an <li> line to add one, delete it to remove one. -->
-  <ul>
-    <li><a href="https://www.youtube.com/@seekopenair"><span class="name">YouTube</span><span>Build videos</span></a></li>
-    <li><a href="https://www.instagram.com/seekopenair"><span class="name">Instagram</span><span>Photos and reels</span></a></li>
-    <li><a href="https://www.threads.com/@seekopenair"><span class="name">Threads</span><span>@seekopenair</span></a></li>
-  </ul>
+  <section>
+    <h2>Out there</h2>
+    <!-- PHOTOS: add a <button><img></button> line per photo, files live in /photos. -->
+    <div class="grid" id="grid">
+      <button type="button"><img src="photos/coast.jpg" alt="Sea stack at Cape Kiwanda seen through a window" loading="lazy"></button>
+      <button type="button"><img src="photos/tacoma.jpg" alt="Red Toyota Tacoma on sand below desert cliffs" loading="lazy"></button>
+      <button type="button"><img src="photos/elk.jpg" alt="Bull elk resting in the grass at the edge of the woods" loading="lazy"></button>
+      <button type="button"><img src="photos/ski.jpg" alt="Skiing in fresh snow under a chairlift" loading="lazy"></button>
+      <button type="button"><img src="photos/desert.jpg" alt="Tacoma crossing open dunes with cliffs behind" loading="lazy"></button>
+      <button type="button"><img src="photos/jayco.jpg" alt="The Jayco camper loaded on a red truck before the rebuild" loading="lazy"></button>
+    </div>
+  </section>
 
-  <a class="mail" href="mailto:cody@seekopenair.com">cody@seekopenair.com</a>
-  <p class="legal">As an Amazon Associate I earn from qualifying purchases.</p>
+  <section>
+    <h2>Popular on the channel</h2>
+    <p>Tacoma projects and camp gear.</p>
+    <ul class="list">
+      <li><a class="row" data-id="1Md7NlAQ4kg" href="https://www.youtube.com/watch?v=1Md7NlAQ4kg"><img alt="" loading="lazy"><span class="t">Gazelle T4: do you really need a rooftop tent?</span></a></li>
+      <li><a class="row" data-id="Q412CK0bCAc" data-external href="https://www.youtube.com/watch?v=Q412CK0bCAc"><img alt="" loading="lazy"><span class="t">Mirror turn signals on a Tacoma</span></a></li>
+      <li><a class="row" data-id="Y4mSVt2QqJg" href="https://www.youtube.com/watch?v=Y4mSVt2QqJg"><img alt="" loading="lazy"><span class="t">Tacoma SR5 build walk-around</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Say hi</h2>
+    <a class="mail" href="mailto:cody@seekopenair.com">cody@seekopenair.com</a>
+    <p class="legal">&copy; 2026 Seekopenair. All photos are mine, so please email me before using one.</p>
+    <p class="legal">As an Amazon Associate I earn from qualifying purchases.</p>
+  </section>
 </main>
+
+<dialog id="box" aria-label="Viewer">
+  <div class="media" id="media"></div>
+  <button class="prev" type="button" aria-label="Previous photo">&larr;</button>
+  <button class="next" type="button" aria-label="Next photo">&rarr;</button>
+  <button class="close" type="button" aria-label="Close">&times;</button>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const photo = $('photo'), stage = $('stage'), view = stage.parentElement, box = $('box'), media = $('media');
+const rows = [...document.querySelectorAll('.row')], shots = [...document.querySelectorAll('#grid img')];
+let active = null, shot = 0;
+
+rows.forEach(r => r.querySelector('img').src = `https://i.ytimg.com/vi/${r.dataset.id}/hqdefault.jpg`);
+
+// Zoom the camper photo so a spot sits in the middle, without showing past its edges.
+function frame(row) {
+  const spot = row && row.dataset.spot;
+  if (!spot) { stage.style.transform = ''; stage.style.setProperty('--k', 1); return; }
+  const k = 2.1, [x, y] = spot.split(',').map(n => n / 100);
+  const w = stage.offsetWidth, h = stage.offsetHeight, l = stage.offsetLeft, t = stage.offsetTop;
+  const fit = (want, start, size, room) => Math.min(-start, Math.max(room - start - size * k, want));
+  const dx = fit(view.clientWidth / 2 - l - x * w * k, l, w, view.clientWidth);
+  const dy = fit(view.clientHeight * .4 - t - y * h * k, t, h, view.clientHeight);
+  stage.style.transform = `translate(${dx}px,${dy}px) scale(${k})`;
+  stage.style.setProperty('--k', k);
+}
+function select(row) {
+  active = row;
+  frame(row);
+  photo.classList.toggle('zoomed', !!row);
+  $('hint').hidden = true;
+  $('card').hidden = !row;
+  spots.forEach(s => s.button.setAttribute('aria-pressed', s.row === row));
+  if (row) {
+    $('cardWhen').textContent = `${row.dataset.part}, ${row.querySelector('.when').textContent}`;
+    $('cardPlay').textContent = 'external' in row.dataset ? 'Watch on YouTube' : 'Play video';
+    $('cardTitle').textContent = row.querySelector('.t').textContent;
+  }
+}
+const spots = rows.filter(r => r.dataset.spot).map(row => {
+  const button = document.createElement('button'), [x, y] = row.dataset.spot.split(',');
+  button.type = 'button';
+  button.className = 'spot';
+  button.style.left = x + '%';
+  button.style.top = y + '%';
+  button.setAttribute('aria-label', `${row.dataset.part}: ${row.querySelector('.t').textContent}`);
+  button.setAttribute('aria-pressed', false);
+  button.onclick = () => select(active === row ? null : row);
+  stage.append(button);
+  return {row, button};
+});
+$('hint').hidden = false;
+$('cardPlay').onclick = () => play(active);
+$('cardBack').onclick = () => { const s = spots.find(s => s.row === active); select(null); s.button.focus({preventScroll: true}); };
+addEventListener('resize', () => frame(active));
+
+// On desktop, pointing at a build video moves the photo to that part.
+if (matchMedia('(hover:hover) and (min-width:56rem)').matches) {
+  $('build').querySelectorAll('.row').forEach(r => r.addEventListener('mouseenter', () => { if (!active) frame(r); }));
+  $('build').addEventListener('mouseleave', () => { if (!active) frame(null); });
+}
+
+function openBox(node, isPhoto) {
+  media.replaceChildren(node);
+  box.querySelector('.prev').hidden = box.querySelector('.next').hidden = !isPhoto;
+  if (!box.open) box.showModal();
+}
+function play(row) {
+  // Videos with embedding turned off on YouTube carry data-external and open there instead.
+  if ('external' in row.dataset) { window.open(row.href, '_blank', 'noopener'); return; }
+  const f = document.createElement('iframe');
+  f.title = row.querySelector('.t').textContent;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.className = 'short' in row.dataset ? 'tall' : '';
+  f.src = `https://www.youtube-nocookie.com/embed/${row.dataset.id}?autoplay=1&playsinline=1&rel=0`;
+  openBox(f, false);
+}
+function show(i) {
+  shot = (i + shots.length) % shots.length;
+  const img = new Image();
+  img.src = shots[shot].src;
+  img.alt = shots[shot].alt;
+  openBox(img, true);
+}
+rows.forEach(r => r.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || 'external' in r.dataset) return;
+  e.preventDefault();
+  play(r);
+}));
+shots.forEach((img, i) => img.parentElement.onclick = () => show(i));
+box.querySelector('.prev').onclick = () => show(shot - 1);
+box.querySelector('.next').onclick = () => show(shot + 1);
+box.querySelector('.close').onclick = () => box.close();
+box.addEventListener('close', () => { if (!box.open) media.replaceChildren(); });
+media.addEventListener('click', e => { if (e.target === media) box.close(); });
+box.addEventListener('keydown', e => {
+  if (box.querySelector('.next').hidden) return;
+  if (e.key === 'ArrowRight') show(shot + 1);
+  if (e.key === 'ArrowLeft') show(shot - 1);
+});
+// A light deterrent only: anything shown on a web page can still be saved.
+addEventListener('contextmenu', e => { if (e.target.closest('img, .stage, .grid')) e.preventDefault(); });
+addEventListener('dragstart', e => { if (e.target.closest('img')) e.preventDefault(); });
+let startX = null;
+media.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive: true});
+media.addEventListener('touchend', e => {
+  const d = e.changedTouches[0].clientX - startX;
+  if (!box.querySelector('.next').hidden && Math.abs(d) > 50) show(shot + (d < 0 ? 1 : -1));
+});
+</script>
 </body>
 </html>
