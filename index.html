@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seekopenair</title>
+<meta name="description" content="Probably outside. Truck camper builds, photography and adventures in the Pacific Northwest.">
+<meta property="og:title" content="Seekopenair">
+<meta property="og:description" content="Probably outside.">
+<meta property="og:url" content="https://seekopenair.com/">
+<meta property="og:image" content="https://seekopenair.com/camper.jpg">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://seekopenair.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23171c2b'/%3E%3Crect x='6' y='11' width='20' height='10' rx='2' fill='%23ff6a3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Colors come from the photo: --snow is its bottom edge, --marker is the camper's lights. */
+:root{--snow:#9fb3cf;--night:#121726;--marker:#ff6a3d;--line:rgb(18 23 38/.3)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--snow);color:var(--night);font:450 1.0625rem/1.45 Archivo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px}
+
+.photo{height:min(118vw,62svh);overflow:hidden}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 78%;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+
+main{max-width:34rem;margin:0 auto;padding:.5rem 1.25rem calc(2rem + env(safe-area-inset-bottom))}
+h1{font-size:clamp(2.4rem,11.6vw,3.75rem);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.045em}
+.bio{font-size:1.25rem;margin-top:.5rem}
+.shop{display:block;margin-top:1.5rem;padding:1.1rem 1.25rem 1.2rem;background:var(--marker);border-radius:6px;text-decoration:none}
+.name{display:block;font-size:1.25rem;font-weight:700;line-height:1.2}
+.shop .name{font-size:1.5rem;font-stretch:112%;letter-spacing:-.02em}
+.shop .note{display:block;margin-top:.25rem}
+ul{list-style:none;padding:0;margin:.5rem 0 1.25rem}
+li{border-bottom:1px solid var(--line)}
+li a{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0;text-decoration:none}
+.shop:hover .name,li a:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.mail{display:inline-block;padding:.5rem 0;text-underline-offset:.2em}
+.legal{font-size:.875rem;margin-top:.5rem}
+
+@media (min-width:52rem){
+  body{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+  .photo{position:sticky;top:0;height:100svh}
+  .photo img{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  main{align-self:center;width:100%;padding:3rem 3rem 3rem 1.5rem}
+  h1{font-size:clamp(2.75rem,5.1vw,4.1rem)}
+}
+</style>
+</head>
+<body>
+<div class="photo"><img src="camper.jpg" alt="My truck camper parked in the snow under frosted evergreens, back door open"></div>
+<main>
+  <h1>seekopenair</h1>
+  <p class="bio">Probably outside.</p>
+
+  <!-- STOREFRONT -->
+  <a class="shop" href="https://www.amazon.com/shop/seekopenair"><span class="name">Shop my Amazon storefront</span><span class="note">Curated lists and build gear</span></a>
+
+  <!-- LINKS: copy an <li> line to add one, delete it to remove one. -->
+  <ul>
+    <li><a href="https://www.youtube.com/@seekopenair"><span class="name">YouTube</span><span>Build videos</span></a></li>
+    <li><a href="https://www.instagram.com/seekopenair"><span class="name">Instagram</span><span>Photos and reels</span></a></li>
+    <li><a href="https://www.threads.com/@seekopenair"><span class="name">Threads</span><span>@seekopenair</span></a></li>
+  </ul>
+
+  <a class="mail" href="mailto:seekopenair@gmail.com">seekopenair@gmail.com</a>
+  <p class="legal">As an Amazon Associate I earn from qualifying purchases.</p>
+</main>
+</body>
+</html>
