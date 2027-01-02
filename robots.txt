@@ -1,0 +1,16 @@
+# Search engines and AI assistants are welcome to read and cite every page.
+User-agent: *
+Allow: /
+
+# These crawlers collect data to train AI models. They can read the text, not the photos.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /photos/
+Disallow: /camper.jpg
+
+Sitemap: https://seekopenair.com/sitemap.xml
