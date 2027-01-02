@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -99,6 +102,8 @@ h1{font-size:clamp(2.4rem,11.6vw,3.75rem)}
 .shop strong{display:block;font-size:1.5rem;font-weight:700;font-stretch:112%;letter-spacing:-.02em;line-height:1.2}
 .shop span{display:block;margin-top:.25rem}
 .social{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.5rem}
+.latest{margin-top:1rem}
+.two{grid-template-columns:1fr 1fr}
 .social a{display:grid;place-items:center;min-height:3.25rem;border:2px solid var(--night);border-radius:6px;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
 .social a:hover{background:var(--night);color:#fff}
 .shop:hover strong,.row:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
@@ -168,6 +173,10 @@ dialog :focus-visible{outline-color:#fff}
     <a href="https://www.instagram.com/seekopenair">Instagram</a>
     <a href="https://www.threads.com/@seekopenair">Threads</a>
   </nav>
+  <nav class="social two" aria-label="Site">
+    <a href="/projects/">Projects</a>
+    <a href="/blog/">Blog</a>
+  </nav>
 
   <section>
     <h2>The $800 camper</h2>
@@ -182,6 +191,15 @@ dialog :focus-visible{outline-color:#fff}
       <li><a class="row" data-id="FeA2LuYDPZs" data-short href="https://www.youtube.com/shorts/FeA2LuYDPZs"><img alt="" loading="lazy"><span><span class="when">December</span><span class="t">The tour, all 8 feet of it</span></span></a></li>
     </ol>
     <p class="more"><a href="/camper/">Read the full build notes</a></p>
+  </section>
+
+  <section>
+    <h2>Latest posts</h2>
+    <ul class="list latest">
+      {% for p in site.posts limit:4 %}<li><a class="row" href="{{ p.url }}"><img src="{% if p.youtube %}https://i.ytimg.com/vi/{{ p.youtube }}/hqdefault.jpg{% else %}/photos/posts/{{ p.photos[0].file }}{% endif %}" alt="" loading="lazy"><span><span class="when">{{ p.date | date: "%B %-d" }}</span><span class="t">{{ p.title | escape }}</span></span></a></li>
+      {% endfor %}
+    </ul>
+    <p class="more"><a href="/blog/">See every post</a></p>
   </section>
 
   <section>
@@ -227,7 +245,7 @@ dialog :focus-visible{outline-color:#fff}
 <script>
 const $ = id => document.getElementById(id);
 const photo = $('photo'), stage = $('stage'), view = stage.parentElement, box = $('box'), media = $('media');
-const rows = [...document.querySelectorAll('.row')], shots = [...document.querySelectorAll('#grid img')];
+const rows = [...document.querySelectorAll('.row[data-id]')], shots = [...document.querySelectorAll('#grid img')];
 let active = null, shot = 0;
 
 rows.forEach(r => r.querySelector('img').src = `https://i.ytimg.com/vi/${r.dataset.id}/hqdefault.jpg`);

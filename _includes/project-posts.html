@@ -1,0 +1,4 @@
+{% assign list = site.posts | where: "projects", include.project %}<h2 id="posts">Every post from this build</h2>
+<ul class="posts">
+{% for post in list %}{% include card.html post=post %}{% endfor %}
+</ul>

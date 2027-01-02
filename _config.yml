@@ -1,0 +1,8 @@
+title: Seekopenair
+url: https://seekopenair.com
+timezone: America/Los_Angeles
+permalink: /blog/:title/
+exclude: [README.md]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: entry}

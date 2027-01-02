@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html title=page.title description=page.description url=page.url image=page.image %}
+</head>
+<body>
+<main>
+{% include nav.html %}
+{{ content }}
+{% include foot.html %}
+</main>
+</body>
+</html>

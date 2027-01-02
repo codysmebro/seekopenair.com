@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,7 +138,7 @@
 </head>
 <body>
 <main>
-<a class="home" href="/">seekopenair</a>
+{% include nav.html %}
 <article>
 <h1>Restoring an $800 1993 Jayco pop-up truck camper</h1>
 <p class="by">By Cody. Built over 2026 and filmed for YouTube. These are the written notes.</p>
@@ -205,6 +208,7 @@
 <li><a rel="sponsored" href="https://amzn.to/4rHgDRB">LED marker lights</a></li>
 </ul>
 <p>Everything else is in <a rel="sponsored" href="https://www.amazon.com/shop/seekopenair">my Amazon storefront</a>. To start from the beginning, watch <a href="https://www.youtube.com/watch?v=CWInXYbg6T0">the first video</a>.</p>
+{% include project-posts.html project="camper" %}
 </article>
 <footer>
 <p>More guides: <a href="/gazelle-t4/">Gazelle T4 vs. a rooftop tent</a> &middot; <a href="/tacoma-mirror-turn-signals/">Tacoma mirror turn signals</a></p>
