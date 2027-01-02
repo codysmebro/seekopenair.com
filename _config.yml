@@ -1,5 +1,6 @@
 title: Seekopenair
 url: https://seekopenair.com
+ga_id: G-Q13VRESG8W
 timezone: America/Los_Angeles
 permalink: /blog/:title/
 exclude: [README.md]
