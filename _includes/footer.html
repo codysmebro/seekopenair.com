@@ -1,0 +1,55 @@
+<footer class="foot" id="foot">
+<div class="scene" aria-hidden="true">
+{% assign trees = "1:38,4:58,7:44,11:66,14:40,19:34,23:54,27:70,30:46,35:36,40:60,43:42,48:52,52:32,76:40,80:64,83:48,87:72,90:42,94:56,98:38" | split: "," %}{% for t in trees %}{% assign v = t | split: ":" %}<i style="--x:{{ v[0] }};--h:{{ v[1] }}px"></i>{% endfor %}
+<svg class="rig" viewBox="0 0 190 66" width="190" height="66">
+<path class="beam" d="M137 41 190 30V62L137 46Z"/>
+<path d="M4 12Q4 8 8 8H98Q104 8 105 13L106 21Q106 23 103 23H70V40H4Z"/>
+<path d="M2 39H70L72 26Q73 24 76 24H97Q100 24 102 27L110 38 132 40Q138 41 138 46V54H2Z"/>
+<path class="glass" d="M77 28H95Q97 28 98 30L103 38H76Z"/>
+<path class="lamp" d="M14 16H34V27H14ZM46 16H60V27H46Z"/>
+<path class="lamp" d="M20 5H26V8H20ZM50 5H56V8H50ZM80 5H86V8H80ZM2 42H5V48H2Z"/>
+<g class="wheel"><circle cx="30" cy="56" r="10"/><path d="M30 50V62M24 56H36"/></g>
+<g class="wheel"><circle cx="117" cy="56" r="10"/><path d="M117 50V62M111 56H123"/></g>
+</svg>
+</div>
+<div class="foot-in">
+<div class="foot-about">
+<p class="foot-name"><a href="/">seekopenair</a></p>
+<p>I'm Cody. Seekopenair is where I share truck camper builds, Tacoma projects, camp gear and photography from the Pacific Northwest.</p>
+<p><a class="foot-mail" href="mailto:cody@seekopenair.com">cody@seekopenair.com</a></p>
+</div>
+<nav aria-label="Explore">
+<h2>Explore</h2>
+<ul>
+<li><a href="/projects/">Projects</a></li>
+<li><a href="/blog/">Blog</a></li>
+<li><a href="/camper/">Camper build</a></li>
+<li><a href="/gazelle-t4/">Gazelle T4 guide</a></li>
+<li><a href="/tacoma-mirror-turn-signals/">Mirror turn signals</a></li>
+</ul>
+</nav>
+<nav aria-label="Follow">
+<h2>Follow</h2>
+<ul>
+<li><a href="https://www.youtube.com/@seekopenair">YouTube</a></li>
+<li><a href="https://www.instagram.com/seekopenair">Instagram</a></li>
+<li><a href="https://www.threads.com/@seekopenair">Threads</a></li>
+<li><a rel="sponsored" href="https://www.amazon.com/shop/seekopenair">Amazon storefront</a></li>
+</ul>
+</nav>
+<div class="foot-legal">
+<p>&copy; {{ site.time | date: "%Y" }} Seekopenair. All photos are mine, so please email me before using one.</p>
+<p>As an Amazon Associate I earn from qualifying purchases.</p>
+</div>
+</div>
+</footer>
+<script>
+// Hold the footer animation until it scrolls into view. Without this script the finished scene just shows.
+if ('IntersectionObserver' in window) {
+  const foot = document.getElementById('foot');
+  foot.classList.add('wait');
+  new IntersectionObserver((seen, o) => {
+    if (seen.some(e => e.isIntersecting)) { foot.classList.remove('wait'); o.disconnect(); }
+  }, {rootMargin: '0px 0px -100px 0px'}).observe(foot);
+}
+</script>

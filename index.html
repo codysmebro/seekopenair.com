@@ -61,6 +61,7 @@ layout: null
  ]
 }
 </script>
+<link rel="stylesheet" href="/footer.css">
 <style>
 /* Colors come from the photo: --snow is its bottom edge, --marker is the camper's lights. */
 :root{--snow:#9fb3cf;--night:#121726;--marker:#ff6a3d;--line:rgb(18 23 38/.3)}
@@ -126,9 +127,7 @@ h2+p{margin:.6rem 0 1rem}
 .grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .grid button:hover img{transform:scale(1.06)}
 .grid button:focus-visible{outline-offset:-3px;outline-color:#fff}
-.mail{display:inline-block;font-size:1.25rem;font-weight:700;padding:.5rem 0;text-underline-offset:.2em}
 .more{margin-top:1rem;font-weight:700}.more a{display:inline-block;padding:.5rem 0;text-underline-offset:.2em}
-.legal{font-size:.875rem;margin-top:.5rem}
 
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:rgb(12 15 26/.96);color:#fff}
 dialog[open]{display:grid;place-items:center}
@@ -226,15 +225,9 @@ dialog :focus-visible{outline-color:#fff}
     </ul>
     <p class="more"><a href="/gazelle-t4/">Read: Gazelle T4 vs. a rooftop tent</a><br><a href="/tacoma-mirror-turn-signals/">Read: How to add Tacoma mirror turn signals</a></p>
   </section>
-
-  <section>
-    <h2>Say hi</h2>
-    <p>I'm Cody. Seekopenair is where I share truck camper builds, Tacoma projects, camp gear and photography from the Pacific Northwest.</p>
-    <a class="mail" href="mailto:cody@seekopenair.com">cody@seekopenair.com</a>
-    <p class="legal">&copy; 2026 Seekopenair. All photos are mine, so please email me before using one.</p>
-    <p class="legal">As an Amazon Associate I earn from qualifying purchases.</p>
-  </section>
 </main>
+
+{% include footer.html %}
 
 <dialog id="box" aria-label="Viewer">
   <div class="media" id="media"></div>

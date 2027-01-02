@@ -27,6 +27,10 @@ Write the post here.
 - Photos go in `photos/posts`. Keep them small (480 pixels wide).
 - `thin: true` keeps a post with almost no words out of search results.
 
+## Footer
+
+Every page shares one footer: links and text are in `_includes/footer.html`, styles in `footer.css`. The copyright year updates when the site builds.
+
 ## Google Analytics
 
 The tag lives in `_includes/analytics.html` and the Measurement ID is `ga_id` in `_config.yml`. Blog posts and pages that use a layout get it by themselves. A new page with `layout: null` needs `{% include analytics.html %}` in its `<head>`.

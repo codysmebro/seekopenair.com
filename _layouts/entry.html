@@ -21,7 +21,7 @@
 {% if page.guide %}<p class="more"><a href="{{ page.guide }}">Read the full write-up</a></p>{% endif %}
 </article>
 <nav class="turn" aria-label="More posts">{% if page.previous %}<a href="{{ page.previous.url }}"><span>Older</span>{{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url }}"><span>Newer</span>{{ page.next.title | escape }}</a>{% endif %}</nav>
-{% include foot.html %}
 </main>
+{% include foot.html %}
 </body>
 </html>
