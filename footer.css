@@ -1,6 +1,6 @@
 /* The footer on every page. Markup is in _includes/footer.html. */
 /* Sits above the pinned camper photo on the desktop home page. */
-.foot{position:relative;z-index:1;grid-column:1/-1;background:#121726;color:#c9d3e4;font-size:1rem;line-height:1.5}
+.foot{position:relative;z-index:1;grid-column:1/-1;margin-top:3.5rem;background:#121726;color:#c9d3e4;font-size:1rem;line-height:1.5}
 .foot-in{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 1.5rem;max-width:72rem;margin:0 auto;padding:3rem 1.25rem calc(2rem + env(safe-area-inset-bottom))}
 .foot p,.foot ul,.foot li{margin:0;padding:0}
 .foot ul{list-style:none}
@@ -20,3 +20,41 @@
   .foot li a{padding:.3rem 0}
   .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem}
 }
+
+/* The scene on the footer's top edge: trees grow, the camper drives in and parks, its lights come on. */
+.scene{position:absolute;inset:auto 0 100%;height:84px;overflow:hidden;pointer-events:none}
+.scene i{position:absolute;z-index:1;bottom:-1px;left:calc(var(--x)*1%);width:calc(var(--h)*.5);height:var(--h);margin-left:calc(var(--h)*-.25);background:#121726;clip-path:polygon(50% 0,68% 24%,59% 24%,80% 48%,67% 48%,92% 72%,76% 72%,100% 97%,56% 97%,56% 100%,44% 100%,44% 97%,0 97%,24% 72%,8% 72%,33% 48%,20% 48%,41% 24%,32% 24%);transform-origin:50% 100%}
+.rig{position:absolute;bottom:-1px;left:64%;width:190px;margin-left:-69px;overflow:visible;fill:#121726}
+.rig .glass{fill:#9fb3cf}
+.rig .lamp{fill:#ff6a3d}
+.rig .beam{fill:#fff;opacity:.45}
+.rig .wheel{transform-box:fill-box;transform-origin:center}
+.rig .wheel path{stroke:#9fb3cf;stroke-width:2.5}
+@media (max-width:47.99rem){
+  .rig{left:60%;width:140px;height:auto;margin-left:-51px}
+  .scene i:nth-of-type(13),.scene i:nth-of-type(14),.scene i:nth-of-type(15),.scene i:nth-of-type(16){display:none}
+}
+/* On the desktop home page the scene crosses the camper photo, so the photo fades to snow behind it. */
+@media (min-width:56rem){
+  .foot{margin-top:5rem}
+  .scene{height:140px;background:linear-gradient(transparent,#9fb3cf 60%)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .scene i{animation:grow .7s cubic-bezier(.3,1.5,.5,1) calc(var(--x)*9ms) both}
+  .rig{animation:drive 2.2s cubic-bezier(.2,.7,.25,1) .35s both}
+  .rig .wheel{animation:roll 2.2s cubic-bezier(.2,.7,.25,1) .35s both}
+  .rig .lamp{animation:lamp .5s linear 2.5s both}
+  .rig .beam{animation:beam .5s linear 2.5s both}
+  .foot-in>*{animation:rise .8s cubic-bezier(.2,.75,.2,1) .2s both}
+  .foot-in>:nth-child(2){animation-delay:.35s}
+  .foot-in>:nth-child(3){animation-delay:.5s}
+  .foot-in>:nth-child(4){animation-delay:.65s}
+  .foot.wait *{animation-play-state:paused}
+}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes drive{from{transform:translateX(-85vw)}}
+@keyframes roll{from{transform:rotate(-5turn)}}
+@keyframes lamp{0%,30%,45%{fill:#3a4156}20%,35%,100%{fill:#ff6a3d}}
+@keyframes beam{0%,30%,45%{opacity:0}20%,35%,100%{opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateY(1.5rem)}}
+@media print{.scene{display:none}.foot-in>*{animation:none}}
