@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% if page.youtube %}{% capture image %}https://i.ytimg.com/vi/{{ page.youtube }}/hqdefault.jpg{% endcapture %}{% else %}{% capture image %}{{ site.url }}/photos/posts/{{ page.photos[0].file }}{% endcapture %}{% endif %}{% include head.html title=page.title description=page.description url=page.url thin=page.thin image=image type="article" %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"url":"{{ site.url }}{{ page.url }}","datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","@id":"https://seekopenair.com/#cody","name":"Cody"},"publisher":{"@type":"Organization","@id":"https://seekopenair.com/#brand","name":"Seekopenair"}{% if page.youtube %},"video":{"@type":"VideoObject","name":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"thumbnailUrl":"{{ image }}","uploadDate":"{{ page.date | date: '%Y-%m-%d' }}","url":"https://www.youtube.com/watch?v={{ page.youtube }}","embedUrl":"https://www.youtube.com/embed/{{ page.youtube }}"}{% endif %}}
+</script>
+</head>
+<body>
+<main>
+{% include nav.html %}
+<article>
+<h1>{{ page.title | escape }}</h1>
+<p class="by">{{ page.date | date: "%B %-d, %Y" }}{% for p in page.projects %} &middot; <a href="/{{ p }}/">{% case p %}{% when 'camper' %}Camper build{% when 'tacoma' %}Tacoma build{% when 'f250' %}F250 build{% endcase %}</a>{% endfor %}</p>
+{% if page.youtube %}<a class="watch{% if page.short %} tall{% endif %}" href="https://www.youtube.com/{% if page.short %}shorts/{% else %}watch?v={% endif %}{{ page.youtube }}"><img src="{{ image }}" alt=""><span>Watch on YouTube</span></a>
+{% endif %}{% for ph in page.photos %}<img class="shot" src="/photos/posts/{{ ph.file }}" width="{{ ph.width }}" height="{{ ph.height }}" alt="{{ ph.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+{% endfor %}<div class="body">
+{{ content }}
+</div>
+{% if page.instagram %}<p><a href="https://www.instagram.com/{{ page.instagram }}/">See it on Instagram</a></p>{% endif %}
+{% if page.guide %}<p class="more"><a href="{{ page.guide }}">Read the full write-up</a></p>{% endif %}
+</article>
+<nav class="turn" aria-label="More posts">{% if page.previous %}<a href="{{ page.previous.url }}"><span>Older</span>{{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url }}"><span>Newer</span>{{ page.next.title | escape }}</a>{% endif %}</nav>
+{% include foot.html %}
+</main>
+</body>
+</html>
